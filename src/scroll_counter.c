@@ -107,11 +107,11 @@ static int sensor_listener(const zmk_event_t *eh) {
         zmk_sensors_get_config_at_index(ev->sensor_index);
     if (!cfg || cfg->triggers_per_rotation == 0) return ZMK_EV_EVENT_BUBBLE;
 
-    const struct sensor_value *v = &ev->channel_data[0].value;
+    const struct sensor_value v = ev->channel_data[0].value;
     const int32_t step =
         (360 / cfg->triggers_per_rotation) * MICRODEGREES_PER_DEGREE;
 
-    remainder += v->val1 * MICRODEGREES_PER_DEGREE + v->val2;
+    remainder += v.val1 * MICRODEGREES_PER_DEGREE + v.val2;
     int32_t steps = remainder / step;
     remainder %= step;
 
