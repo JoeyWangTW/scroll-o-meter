@@ -63,8 +63,8 @@ static int on_keymap_binding_pressed(struct zmk_behavior_binding *binding,
     };
     for (int i = 0; i < n; i++) {
         press.param1 = digit_keycodes[(int)buf[i]];
-        zmk_behavior_queue_add(event.position, press, true,  INTER_KEY_MS);
-        zmk_behavior_queue_add(event.position, press, false, INTER_KEY_MS);
+        zmk_behavior_queue_add(&event, press, true,  INTER_KEY_MS);
+        zmk_behavior_queue_add(&event, press, false, INTER_KEY_MS);
     }
     return ZMK_BEHAVIOR_OPAQUE;
 }
